@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Indonesia Disease Map</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body { margin: 0; padding: 0; background-color: #0B1E3B; }
+        #map { height: 100vh; width: 100vw; background-color: #0B1E3B; }
+        .leaflet-container { background: #0B1E3B; }
+        .custom-popup .leaflet-popup-content-wrapper {
+            background: #203A61;
+            color: #FFFFFF;
+            border-radius: 8px;
+        }
+        .custom-popup .leaflet-popup-tip {
+            background: #203A61;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <script>
+        var map = L.map('map', {
+            zoomControl: false,
+            attributionControl: false
+        }).setView([-2.5489, 118.0149], 5);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            maxZoom: 19
+        }).addTo(map);
+
+        function addMarker(lat, lng, name, riskLevel, score) {
+            var color = '#00FF00'; // Low
+            if (riskLevel === 1) color = '#FFA500'; // Medium
+            if (riskLevel === 2) color = '#FF0000'; // High
+
+            var circle = L.circleMarker([lat, lng], {
+                color: color,
+                fillColor: color,
+                fillOpacity: 0.5,
+                radius: 8 + (score * 5)
+            }).addTo(map);
+
+            circle.bindPopup("<div class='custom-popup'><b>" + name + "</b><br>Risk Level: " +
+                (riskLevel === 0 ? "Low" : riskLevel === 1 ? "Medium" : "High") +
+                "<br>Index: " + score.toFixed(2) +
+                "<br><button onclick='Android.openDetail(\"" + name + "\")' style='margin-top:8px; width:100%; cursor:pointer; background:#4DA6FF; border:none; color:white; padding:4px; border-radius:4px;'>View Detail</button></div>");
+        }
+
+        // This will be called from Java
+        function initMarkers(data) {
+            data.forEach(function(p) {
+                addMarker(p.lat, p.lng, p.name, p.riskLevel, p.score);
+            });
+        }
+    </script>
+</body>
+</html>

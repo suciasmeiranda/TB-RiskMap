@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">TB-RiskMap</string>
+    <string name="hi_health_officer">Hi, Health Officer</string>
+    <string name="vulnerability_summary">Vulnerability Summary</string>
+    <string name="overall_risk_index">Overall Risk Index</string>
+    <string name="high_vulnerability">High Vulnerability</string>
+    <string name="ml_prediction_desc">Machine Learning predicts a 15% increase in cases for Jawa Barat due to socioeconomic factors.</string>
+    <string name="healthcare_access">Healthcare Access</string>
+    <string name="hospitals">Hospitals</string>
+    <string name="puskesmas">Puskesmas</string>
+    <string name="doctors">Doctors</string>
+    <string name="nurses">Nurses</string>
+    <string name="living_conditions">Living Conditions</string>
+    <string name="sanitation">Sanitation</string>
+    <string name="pop_density">Pop. Density</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_profile">Profile</string>
+</resources>
