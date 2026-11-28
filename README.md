@@ -10,7 +10,6 @@
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/home.png" width="220" alt="Home Dashboard"/> | <img src="docs/screenshots/map.png" width="220" alt="Peta Interaktif"/> | <img src="docs/screenshots/stats.png" width="220" alt="Statistik & Peringkat"/> | <img src="docs/screenshots/detail.png" width="220" alt="Detail & Rekomendasi"/> |
 
-> *Catatan: Letakkan tangkapan layar (screenshot) aplikasi Anda di folder `docs/screenshots/` dengan nama `home.png`, `map.png`, `stats.png`, dan `detail.png`.*
 
 ---
 
@@ -91,7 +90,7 @@ Bagi pengembang yang ingin membuka dan menjalankan source code menggunakan Andro
 2. **Langkah-langkah**:
    - **Clone Repositori**:
      ```bash
-     git clone https://github.com/USERNAME/TB-RiskMap.git
+     git clone https://github.com/suciasmeiranda/TB-RiskMap.git
      ```
    - **Buka di Android Studio**:
      Buka Android Studio, pilih **File > Open**, lalu pilih folder `TB-RiskMap`.
